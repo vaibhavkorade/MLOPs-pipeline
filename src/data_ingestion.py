@@ -54,7 +54,7 @@ def preprocess_data(data: pd.DataFrame) -> pd.DataFrame:
         preprocessed_data = data.dropna()
         preprocessed_data.rename(columns=lambda x: x.strip(), inplace=True)  # Strip whitespace from column names
         preprocessed_data.rename(columns=lambda x: x.lower(), inplace=True)  # Convert column names to lowercase
-        preprocessed_data.rename(columns ={'v' : 'target', 'v2' : 'text'}, inplace=True) # Rename columns to match expected names
+        preprocessed_data.rename(columns ={'v1' : 'target', 'v2' : 'text'}, inplace=True) # Rename columns to match expected names
         logger.debug("Data preprocessing completed successfully.")
         return preprocessed_data
     except KeyError as e:
